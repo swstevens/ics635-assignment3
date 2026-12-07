@@ -1,0 +1,26 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Trained runs from save_run (~1.5 GB each); never committed or submitted
+grpo-chains/
+
+# Safety net: model weights and checkpoints anywhere in the repo
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoint-*/
+
+# Archives: the course's student zip and the submission zip
+*.zip
+
+# Secrets (e.g. a Hugging Face token)
+.env
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store

@@ -27,9 +27,16 @@ A–B cells in a script and compared them with the notebook's expected outputs
 proposed a local/GPU split. Adapted AGENTS.md, ai-logging.md and CLAUDE.md
 from Homework 2 to Homework 3 and added a .gitignore.
 
-**How I checked it:** Not yet checked.
+**How I checked it:** The checks were run by Claude and reported to me with
+their output: `torch.cuda.is_available()` is True on the RTX 2060, the library
+versions match the ones the assignment pins, and the setup A–B outputs match
+the expected outputs printed in the notebook. The AI policy in AGENTS.md is the
+one I gave Claude (AI use is allowed, but I must be able to defend every
+decision).
 
-**Outcome:** Not yet decided.
+**Outcome:** Used the environment, the local/GPU split and the agent files.
+The .gitignore was later extended at my request (model weights, editor files,
+secrets).
 
 ## [2026-12-06 19:10]
 
@@ -55,14 +62,18 @@ from the notebook. Extra edge cases also behaved as specified: empty reply,
 backticks, chain on the last line after text, no spaces, a longer chain with
 the same result, text after the chain, and a chain that matches leading steps
 and then fails on a kind error (scores 0, since a chain that does not run
-earns 0).
+earns 0). These checks were run by Claude; I saw the results.
 
-**Outcome:** Not yet reviewed.
+**Outcome:** Kept as written. Because I had already seen the code, I decided
+to keep it rather than rewrite it, and to focus on understanding it well
+enough to defend it. The Problem 1–3 outputs in the notebook were produced
+with this code. The first-run save cell was kept, because it lets me evaluate
+the first training run on my laptop.
 
 ## [2026-12-06 19:40]
 
-**Context:** Problem 1 results (cells 35, 36, 44, 45, 47), before writing the
-Problem 1 answers.
+**Context:** Problem 1 results (the ② Diagnose and ④ Check again outputs),
+before writing the Problem 1 answers.
 
 **Prompt/request:** Go over the results so I know how to start Problem 1.
 
@@ -74,9 +85,12 @@ concept behind Q2 (zero rewards give zero advantages and zero gradient).
 Corrected its own earlier mistake about which requests the 3 first-prompt
 correct rollouts came from. Did not write the answers.
 
-**How I checked it:** Not yet checked.
+**How I checked it:** Checked the statistics against the printed outputs when
+writing and reviewing my answers (see the next entry).
 
-**Outcome:** Not yet decided.
+**Outcome:** The walkthrough covered all three questions at once, which was too
+much to work from; I asked Claude to go one question at a time instead (next
+entry). I used the statistics in my answers after checking them.
 
 ## [2026-12-07 17:59]
 
@@ -106,3 +120,47 @@ Problem 1 ② and ④ and Problem 2 ② and ④, and counted the all-equal rows 
 **Outcome:** I wrote all Problem 1 and 2 answers myself; Claude's role was
 guiding questions, statistics and review. I adopted the statistics and
 corrections I agreed with, after checking them against my outputs.
+
+## [2026-12-07 20:35]
+
+**Context:** Problem 3 answers, Problem 4 (Q4 discussion), Problem 5 reward
+design (`my_score`), prediction, and the check cell; planning the GPU session.
+
+**Prompt/request:** Work through Problem 3 and Problem 4 Q4 with guiding
+questions; design and write `my_score` together; review my prediction; run the
+Problem 5 check cell for me; write a runbook for the GPU session.
+
+**What Claude did:** Asked guiding questions for Problem 3 (group means,
+centered values, standard deviations; why dividing erases the 8x gap) and
+Problem 4 Q4 (what the lower learning rate, warmup and KL term each prevent,
+and the one-change run that would test each). Explained the KL term. Gave a
+cost-benefit comparison of keeping my reward design versus changing it to
+discourage shortcuts; I chose to keep it. Reviewed each version of my
+`my_score` and pointed out bugs: `runs(completion)` instead of `runs(chain)`,
+the kind check comparing tool names instead of output values, and a wrong
+chain being able to reach 1.0. Gave me the length-cutoff lines and the
+output-kind line when I asked for them. Listed every possible score total to
+find a tie between different combinations of parts; I chose the final weights
+(length 0.26, last tool 0.2, kind 0.04). Reviewed my prediction for
+contradictions (single-chain collapse vs. learning request words; entropy vs.
+`frac_reward_zero_std`) and suggested checkable sentences, three of which
+I completed myself. Fixed typos in my prediction cell at my request. Ran the
+Problem 5 check cell in a scratch copy (all assertions pass; MY_EXAMPLE
+earns 0.370). Wrote RUNBOOK.md for the GPU session and local evaluation.
+One mistake: Claude first described the 8x gap without the division as
+matching "the reward gap"; the best rewards differ by 4x, and the 8x is the
+gap between each best rollout and the rest of its group. Claude corrected this
+when reviewing my Problem 3 answer.
+
+**How I checked it:** Worked through Problem 3 step by step: I computed the
+means and centered values myself, Claude showed the standard deviation
+calculation, and the results match the notebook's printed advantages.
+MY_EXAMPLE's score worked out by hand (0.2 + 0.04 + 0.13 = 0.37) matches the
+check output Claude ran. The
+table of all possible score totals confirmed that the final weights give
+16 distinct totals with a maximum of 0.5 for a wrong chain. The check cell
+will be run in the notebook during the GPU session.
+
+**Outcome:** I designed the reward, chose its weights, and wrote the
+prediction; Claude reviewed and supplied specific lines on request. Final
+weights are mine.

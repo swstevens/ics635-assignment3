@@ -212,3 +212,23 @@ cells' outputs changed.
 **How I checked it:** Not yet checked.
 
 **Outcome:** Not yet decided.
+
+## [2026-12-09 06:25]
+
+**Context:** Evaluation (Result section and the Problem 5 counts), run on the
+portal instead of the laptop.
+
+**Prompt/request:** Run the evaluation on the portal since no code was left to
+write.
+
+**What Claude did:** Confirmed no "Your code" cells were left unfinished, then
+ran the runbook section 4 cells with a fixed script: definitions (the four
+check cells matched the committed outputs again), `load_run("problem4")`, the
+three Result cells, then the memory-free plus `load_run("problem5")` and the two
+Problem 5 count cells. Temporary snippets ran in a cell appended at the end and
+removed afterwards; the notebook was checked against the last commit (same
+cells, ids and sources; only the five evaluation outputs changed).
+
+**How I checked it:** Not yet checked.
+
+**Outcome:** Not yet decided.

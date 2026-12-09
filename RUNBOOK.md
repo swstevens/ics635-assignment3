@@ -25,7 +25,14 @@ train and save on the GPU, measure on the laptop.**
 
 The first run downloads Qwen3-0.6B (about 1.5 GB). Run one notebook at a time.
 
-## 2. GPU session: cells to run, top to bottom
+## 2. GPU session: which cells to run
+
+> **Do not use Run All, Run Above, or Run Below.** Run only the cells marked
+> "Run" below, **one at a time** (click each cell, Shift+Enter or the cell's ▷),
+> going down the notebook in order. Anything not marked "Run" stays untouched:
+> rerunning a sampling cell (e.g. a `torch.manual_seed(0)` cell before
+> Problem 4) would overwrite the outputs your Problems 1–3 answers cite with
+> different random results.
 
 | Section | Cell (first line) | Run? |
 |---|---|---|
@@ -108,7 +115,8 @@ Put both in your local `hw3/`. `grpo-chains/` is git-ignored.
 ## 4. Laptop: evaluation (RTX 2060)
 
 1. Open the returned notebook with the local `.venv` kernel.
-2. Run the same "Run" definition cells as in section 2, but **no training
+2. Same rule as section 2: **no Run All / Run Above / Run Below**; run cells
+   one at a time. Run the same "Run" definition cells as in section 2, but **no training
    cells, no save cells, no memory-free cells**, and use the temporary `runs`
    cell again.
 3. **Result:** add a temporary cell above the Result section:

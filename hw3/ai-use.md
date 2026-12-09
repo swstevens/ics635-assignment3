@@ -164,3 +164,51 @@ will be run in the notebook during the GPU session.
 **Outcome:** I designed the reward, chose its weights, and wrote the
 prediction; Claude reviewed and supplied specific lines on request. Final
 weights are mine.
+
+## [2026-12-09 05:20]
+
+**Context:** GPU portal session setup (RUNBOOK.md sections 1–2).
+
+**Prompt/request:** Walk me through the runbook on the portal; fix the hw3
+`.venv` kernel not showing in VS Code; make the runbook say explicitly not to
+run the notebook top to bottom.
+
+**What Claude did:** Checked the portal state (GPU, uv, git, notebook cells)
+and listed which cells to run and which to skip, by first line. Diagnosed the
+missing kernel: `.venv` and `ipykernel` were fine, but VS Code was not finding
+the environment, so Claude registered it as a Jupyter kernel
+(`ipykernel install --user --name hw3`). Edited RUNBOOK.md sections 2 and 4 to
+forbid Run All / Run Above / Run Below and require running only the marked
+cells one at a time, because rerunning seeded sampling cells would overwrite
+the outputs my Problems 1–3 answers cite.
+
+**How I checked it:** Not yet checked.
+
+**Outcome:** Not yet decided.
+
+## [2026-12-09 06:10]
+
+**Context:** GPU portal session: running the RUNBOOK section 2 cells and the
+three training runs (first_try, problem4, problem5).
+
+**Prompt/request:** Execute the runbook cells for me instead of running them by
+hand in VS Code (after the VS Code kernel kept getting disposed), and tell me how
+long it will take.
+
+**What Claude did:** Wrote a script (nbclient, hw3 `.venv` kernel) that ran only
+the runbook's "Run" cells, in order, one at a time, and left every skipped
+cell untouched. The temporary `runs` function and the GPU check were sent to the
+kernel instead of being added as notebook cells. The script compared each check cell
+(`score`, `TOOL_LIST`, `make_prompt`, `progress_score`) with its committed output
+and would have stopped before training on a mismatch. All four matched.
+Monitored the run: one transient CUDA OOM warning at the start of the problem4
+trainer (the allocator recovered, no error), 60 steps in 147 s, then 800 steps in
+about 20 min for each long run. Claude's mistake: the script ran its temporary
+snippets with notebook index 0, so the GPU-check code overwrote the title
+markdown cell. Claude found this by diffing against the last commit and restored
+the cell; every cell source and id now matches the commit, and only the run
+cells' outputs changed.
+
+**How I checked it:** Not yet checked.
+
+**Outcome:** Not yet decided.
